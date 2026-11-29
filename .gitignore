@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Local Claude/preview config
+.claude/
+
+# Secrets — never commit AWS credentials
+.env
+*.pem
+*.csv
+.aws/
+*accessKeys*
+
+# Build artifacts
+node_modules/
+*.zip
