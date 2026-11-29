@@ -2,6 +2,8 @@
 
 Personal portfolio website: a static site (HTML, CSS, vanilla JS) hosted on AWS.
 
+**Live:** https://d1zu7lnatcw8c5.cloudfront.net
+
 **Architecture (target):** S3 (private bucket) → CloudFront (HTTPS + CDN) · visitor counter on API Gateway → Lambda → DynamoDB · deployed by GitHub Actions.
 
 ## Project structure
