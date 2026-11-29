@@ -12,6 +12,14 @@ Parameters:
     Type: String
     Default: portfolio
     Description: Repository name
+  GitHubOwnerId:
+    Type: String
+    Default: "95961176"
+    Description: Numeric GitHub account ID (GitHub includes it in the OIDC subject)
+  GitHubRepoId:
+    Type: String
+    Default: "1476186861"
+    Description: Numeric GitHub repository ID (GitHub includes it in the OIDC subject)
   GitHubBranch:
     Type: String
     Default: main
@@ -127,7 +135,9 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubOwner}/${GitHubRepo}:ref:refs/heads/${GitHubBranch}"
+                # GitHub's subject format includes immutable account and repo IDs,
+                # so a renamed or re-created repo with the same name cannot deploy.
+                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubOwner}@${GitHubOwnerId}/${GitHubRepo}@${GitHubRepoId}:ref:refs/heads/${GitHubBranch}"
       Policies:
         - PolicyName: deploy-site
           PolicyDocument:
