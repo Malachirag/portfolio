@@ -1,19 +1,19 @@
-# Pranav Joshi — Portfolio
+﻿# Pranav Joshi â€” Portfolio
 
 Personal portfolio website: a static site (HTML, CSS, vanilla JS) hosted on AWS.
 
-**Live:** https://d1zu7lnatcw8c5.cloudfront.net
+**Live:** https://pranavajoshi.in
 
-**Architecture (target):** S3 (private bucket) → CloudFront (HTTPS + CDN) · visitor counter on API Gateway → Lambda → DynamoDB · deployed by GitHub Actions.
+**Architecture (target):** S3 (private bucket) â†’ CloudFront (HTTPS + CDN) Â· visitor counter on API Gateway â†’ Lambda â†’ DynamoDB Â· deployed by GitHub Actions.
 
 ## Project structure
 
 ```
 site/
-├── index.html   # page layout
-├── styles.css   # design + dark/light theme
-├── main.js      # renders content from data.js
-└── data.js      # ← ALL CONTENT LIVES HERE
+â”œâ”€â”€ index.html   # page layout
+â”œâ”€â”€ styles.css   # design + dark/light theme
+â”œâ”€â”€ main.js      # renders content from data.js
+â””â”€â”€ data.js      # â† ALL CONTENT LIVES HERE
 ```
 
 ## Updating content
@@ -30,7 +30,7 @@ Bullet points starting with `TODO` are hidden on the live site; replace them wit
 
 ## Run locally
 
-Open the `site` folder in VS Code → right-click `index.html` → **Open with Live Server**.
+Open the `site` folder in VS Code â†’ right-click `index.html` â†’ **Open with Live Server**.
 (Or just double-click `site/index.html`; it works without a server.)
 
 ## Infrastructure
@@ -57,7 +57,7 @@ aws cloudformation describe-stacks --stack-name portfolio --region ap-south-1 --
 2. Syncs `site/` to S3 (HTML/CSS/JS revalidate on every request, other files cache for a day)
 3. Invalidates the CloudFront cache
 
-Required GitHub repo **variables** (Settings → Secrets and variables → Actions → Variables):
+Required GitHub repo **variables** (Settings â†’ Secrets and variables â†’ Actions â†’ Variables):
 
 | Variable | Value (from the stack outputs) |
 |---|---|

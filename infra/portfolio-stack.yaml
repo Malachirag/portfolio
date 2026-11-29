@@ -29,9 +29,18 @@ Parameters:
     Default: "true"
     AllowedValues: ["true", "false"]
     Description: Set to false if the GitHub OIDC provider already exists in this AWS account
+  DomainName:
+    Type: String
+    Default: pranavajoshi.in
+    Description: Custom domain (apex). www.<domain> is added too. Leave empty to use only the CloudFront URL.
+  CertificateArn:
+    Type: String
+    Default: arn:aws:acm:us-east-1:364924219717:certificate/c4751694-4d49-4f42-96ab-6e9b92871b10
+    Description: ACM certificate in us-east-1 covering the domain and www
 
 Conditions:
   ShouldCreateOIDCProvider: !Equals [!Ref CreateOIDCProvider, "true"]
+  HasCustomDomain: !Not [!Equals [!Ref DomainName, ""]]
 
 Resources:
   # ---------------------------------------------------------------- S3 (private)
@@ -72,6 +81,16 @@ Resources:
         IPV6Enabled: true
         PriceClass: PriceClass_200   # includes India; cheaper than All
         DefaultRootObject: index.html
+        Aliases: !If
+          - HasCustomDomain
+          - [!Ref DomainName, !Sub "www.${DomainName}"]
+          - !Ref AWS::NoValue
+        ViewerCertificate: !If
+          - HasCustomDomain
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
         Origins:
           - Id: s3-site
             DomainName: !GetAtt SiteBucket.RegionalDomainName
@@ -166,4 +185,5 @@ Outputs:
     Value: !Ref Distribution
   GitHubDeployRoleArn:
     Description: Put this in the GitHub repo variable AWS_ROLE_ARN
-    Value: !GetAtt GitHubDeployRole.Arn
+    # Built from the role name (no iam:GetRole call needed during stack updates)
+    Value: !Sub "arn:aws:iam::${AWS::AccountId}:role/${GitHubDeployRole}"
